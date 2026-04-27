@@ -1,0 +1,50 @@
+<view class="page-container">
+  <view class="header">
+    <view class="logo-container">
+      <view class="logo-text">一起抓大鹅</view>
+      <view class="logo-subtitle">Q萌休闲消除游戏</view>
+    </view>
+    
+    <view class="user-area" wx:if="{{userInfo}}">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <view class="nickname">{{userInfo.nickName}}</view>
+    </view>
+    <button class="login-btn" wx:else bindtap="getUserProfile">
+      点击登录
+    </button>
+  </view>
+
+  <view class="best-score card">
+    <view class="score-title">🏆 最高分</view>
+    <view class="score-value">{{bestScore}} 分</view>
+  </view>
+
+  <view class="game-intro card">
+    <view class="title">游戏玩法</view>
+    <view class="intro-item">
+      <text class="intro-icon">👆</text>
+      <text class="intro-text">点击物品放入卡槽</text>
+    </view>
+    <view class="intro-item">
+      <text class="intro-icon">✨</text>
+      <text class="intro-text">三个相同物品自动消除</text>
+    </view>
+    <view class="intro-item">
+      <text class="intro-icon">📱</text>
+      <text class="intro-text">摇晃手机让物品异位</text>
+    </view>
+    <view class="intro-item">
+      <text class="intro-icon">🎯</text>
+      <text class="intro-text">清空所有物品即可过关</text>
+    </view>
+  </view>
+
+  <view class="action-buttons">
+    <button class="btn btn-primary start-btn" bindtap="startGame">
+      🎮 开始游戏
+    </button>
+    <button class="btn btn-secondary leaderboard-btn" bindtap="goToLeaderboard">
+      🏆 排行榜
+    </button>
+  </view>
+</view>

@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game",
+    "pages/leaderboard/leaderboard"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF6B6B",
+    "navigationBarTitleText": "一起抓大鹅",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FF6B6B"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
