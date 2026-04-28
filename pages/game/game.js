@@ -174,21 +174,15 @@ Page({
     const newSlot = [];
     let eliminationScore = 0;
 
-    const remainingCount = {};
-    Object.keys(typeCount).forEach(type => {
-      const total = typeCount[type];
-      const eliminateGroups = Math.floor(total / 3);
-      if (eliminateGroups > 0) {
-        hasElimination = true;
-        eliminationScore += eliminateGroups * 10;
-      }
-      remainingCount[type] = total % 3;
-    });
-
     slot.forEach(type => {
-      if (remainingCount[type] > 0) {
+      if (typeCount[type] >= 3) {
+        typeCount[type]--;
+        if (typeCount[type] < 3) {
+          hasElimination = true;
+          eliminationScore += 10;
+        }
+      } else {
         newSlot.push(type);
-        remainingCount[type]--;
       }
     });
 
@@ -345,39 +339,30 @@ Page({
       return;
     }
 
-    if (tool === 'remove') {
-      this.useRemoveTool();
-    } else {
-      this.setData({
-        selectedTool: this.data.selectedTool === tool ? null : tool
-      });
-    }
+    this.setData({
+      selectedTool: this.data.selectedTool === tool ? null : tool
+    });
   },
 
-  useRemoveTool() {
+  useRemoveTool(itemId) {
     if (this.data.tools.remove <= 0) return;
-    if (this.data.slot.length === 0) {
-      wx.showToast({
-        title: '卡槽中没有物品',
-        icon: 'none'
-      });
-      return;
-    }
 
-    const newSlot = [...this.data.slot];
-    newSlot.pop();
+    const newItems = this.data.items.map(i => 
+      i.id === itemId ? { ...i, visible: false, clickable: false } : i
+    );
 
     this.setData({
-      slot: newSlot,
+      items: newItems,
       tools: { ...this.data.tools, remove: this.data.tools.remove - 1 },
       selectedTool: null
     });
 
-    wx.vibrateShort({ type: 'medium' });
     wx.showToast({
-      title: '已移除卡槽物品',
+      title: '物品已移除',
       icon: 'success'
     });
+
+    this.checkGameStatus();
   },
 
   useShuffleTool() {

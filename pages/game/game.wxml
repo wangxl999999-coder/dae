@@ -42,7 +42,7 @@
 
   <view class="tools-area">
     <view class="tool-item" bindtap="selectTool" data-tool="remove">
-      <view class="tool-icon">🗑️</view>
+      <view class="tool-icon {{selectedTool === 'remove' ? 'active' : ''}}">🗑️</view>
       <text class="tool-count">{{tools.remove}}</text>
       <text class="tool-name">移除</text>
     </view>
@@ -58,8 +58,8 @@
     </view>
   </view>
 
-  <view class="tool-tip" wx:if="{{selectedTool === 'collect'}}">
-    已选择凑齐道具，点击场景中的物品使用
+  <view class="tool-tip" wx:if="{{selectedTool}}">
+    已选择{{selectedTool === 'remove' ? '移除' : '凑齐'}}道具，点击物品使用
   </view>
 
   <view class="tutorial-mask" wx:if="{{showTutorial}}">
