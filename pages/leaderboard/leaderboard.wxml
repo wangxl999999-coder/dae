@@ -1,0 +1,77 @@
+<view class="leaderboard-page">
+  <view class="my-info card">
+    <view class="my-header">
+      <view class="my-avatar-area" wx:if="{{userInfo}}">
+        <image class="my-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="my-name">{{userInfo.nickName}}</view>
+      </view>
+      <button class="login-btn" wx:else bindtap="getUserProfile">
+        点击登录查看排名
+      </button>
+    </view>
+    <view class="my-stats">
+      <view class="stat-item">
+        <view class="stat-value">{{bestScore}}</view>
+        <view class="stat-label">最高分</view>
+      </view>
+      <view class="stat-item" wx:if="{{myRank}}">
+        <view class="stat-value">{{myRank}}</view>
+        <view class="stat-label">当前排名</view>
+      </view>
+      <view class="stat-item" wx:else>
+        <view class="stat-value">--</view>
+        <view class="stat-label">未上榜</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="leaderboard-section card">
+    <view class="section-title">🏆 排行榜</view>
+    
+    <view class="top-three" wx:if="{{leaderboard.length > 0}}">
+      <view class="top-item rank-2" wx:if="{{leaderboard[1]}}">
+        <view class="rank-badge silver">🥈</view>
+        <image class="top-avatar" src="{{leaderboard[1].avatarUrl}}" mode="aspectFill"></image>
+        <view class="top-name">{{leaderboard[1].nickName}}</view>
+        <view class="top-score">{{leaderboard[1].score}} 分</view>
+      </view>
+      
+      <view class="top-item rank-1" wx:if="{{leaderboard[0]}}">
+        <view class="rank-badge gold">🥇</view>
+        <image class="top-avatar" src="{{leaderboard[0].avatarUrl}}" mode="aspectFill"></image>
+        <view class="top-name">{{leaderboard[0].nickName}}</view>
+        <view class="top-score">{{leaderboard[0].score}} 分</view>
+      </view>
+      
+      <view class="top-item rank-3" wx:if="{{leaderboard[2]}}">
+        <view class="rank-badge bronze">🥉</view>
+        <image class="top-avatar" src="{{leaderboard[2].avatarUrl}}" mode="aspectFill"></image>
+        <view class="top-name">{{leaderboard[2].nickName}}</view>
+        <view class="top-score">{{leaderboard[2].score}} 分</view>
+      </view>
+    </view>
+
+    <view class="rank-list" wx:if="{{leaderboard.length > 3}}">
+      <view 
+        class="rank-item {{item.isMe ? 'my-rank' : ''}}" 
+        wx:for="{{leaderboard}}" 
+        wx:key="openId"
+        wx:if="{{index >= 3}}"
+      >
+        <view class="rank-number">{{index + 1}}</view>
+        <image class="rank-avatar" src="{{item.avatarUrl}}" mode="aspectFill"></image>
+        <view class="rank-info">
+          <view class="rank-name">{{item.nickName}}</view>
+          <view class="rank-score">{{item.score}} 分</view>
+        </view>
+        <view class="me-tag" wx:if="{{item.isMe}}">我</view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{leaderboard.length === 0}}">
+      <view class="empty-icon">🎮</view>
+      <view class="empty-text">还没有玩家上榜</view>
+      <view class="empty-hint">快来玩游戏，第一个上榜吧！</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,82 @@
+<view class="game-page">
+  <view class="game-header">
+    <view class="level-info">
+      <text class="level-number">第 {{level}} 关</text>
+      <text class="level-name">{{levelConfig.name}}</text>
+    </view>
+    <view class="score-info">
+      <text class="score-label">得分</text>
+      <text class="score-value">{{score}}</text>
+    </view>
+  </view>
+
+  <view class="game-description" wx:if="{{levelConfig.description}}">
+    {{levelConfig.description}}
+  </view>
+
+  <view class="game-container">
+    <view class="items-area">
+      <view 
+        class="item {{item.visible ? '' : 'hidden'}} {{isShaking ? 'shaking' : ''}}"
+        wx:for="{{items}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onItemClick"
+        style="left: {{item.x}}%; top: {{item.y}}%; z-index: {{item.layer + 1}}; transform: rotate({{item.rotation}}deg);"
+      >
+        <view class="item-inner">
+          <text class="item-icon">{{item.icon}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="slot-area">
+    <view class="slot-title">卡槽 ({{slot.length}}/{{slotCount}})</view>
+    <view class="slot-container">
+      <view class="slot-item {{slot[index] ? 'filled' : ''}}" wx:for="{{slotCount}}" wx:key="index">
+        <text wx:if="{{slot[index]}}" class="slot-icon">{{itemIcons[slot[index]]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tools-area">
+    <view class="tool-item" bindtap="selectTool" data-tool="remove">
+      <view class="tool-icon {{selectedTool === 'remove' ? 'active' : ''}}">🗑️</view>
+      <text class="tool-count">{{tools.remove}}</text>
+      <text class="tool-name">移除</text>
+    </view>
+    <view class="tool-item" bindtap="useShuffleTool">
+      <view class="tool-icon">🔀</view>
+      <text class="tool-count">{{tools.shuffle}}</text>
+      <text class="tool-name">打乱</text>
+    </view>
+    <view class="tool-item" bindtap="selectTool" data-tool="collect">
+      <view class="tool-icon {{selectedTool === 'collect' ? 'active' : ''}}">✨</view>
+      <text class="tool-count">{{tools.collect}}</text>
+      <text class="tool-name">凑齐</text>
+    </view>
+  </view>
+
+  <view class="tool-tip" wx:if="{{selectedTool}}">
+    已选择{{selectedTool === 'remove' ? '移除' : '凑齐'}}道具，点击物品使用
+  </view>
+
+  <view class="tutorial-mask" wx:if="{{showTutorial}}">
+    <view class="tutorial-content">
+      <view class="tutorial-step" wx:if="{{tutorialStep === 0}}">
+        <view class="tutorial-icon">👆</view>
+        <text class="tutorial-text">点击物品放入卡槽</text>
+      </view>
+      <view class="tutorial-step" wx:if="{{tutorialStep === 1}}">
+        <view class="tutorial-icon">✨</view>
+        <text class="tutorial-text">三个相同物品会自动消除</text>
+      </view>
+      <view class="tutorial-step" wx:if="{{tutorialStep === 2}}">
+        <view class="tutorial-icon">📱</view>
+        <text class="tutorial-text">摇晃手机可以让物品异位</text>
+      </view>
+      <view class="tutorial-close" bindtap="closeTutorial">跳过</view>
+    </view>
+  </view>
+</view>
