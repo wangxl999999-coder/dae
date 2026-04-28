@@ -135,11 +135,6 @@ Page({
     if (!item || !item.visible || !item.clickable) return;
     if (this.data.slot.length >= this.data.slotCount) return;
 
-    if (this.data.selectedTool === 'remove') {
-      this.useRemoveTool(itemId);
-      return;
-    }
-
     if (this.data.selectedTool === 'collect') {
       this.useCollectTool(item);
       return;
